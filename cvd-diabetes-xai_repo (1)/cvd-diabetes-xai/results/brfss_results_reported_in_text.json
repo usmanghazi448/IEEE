@@ -1,0 +1,54 @@
+{
+ "_note": "BRFSS results reported in the manuscript text (Sections IV-A, IV-E to IV-H) that are not in a numbered table. Values transcribed from manuscript v8.",
+ "cohort": {
+  "n_total": 387718, "n_cvd": 104782,
+  "n_development_2019_2022": 213320, "n_validation_2023_2025": 174398,
+  "crude_prevalence": {"development": 0.271, "validation": 0.269},
+  "weighted_prevalence": {"development": 0.248, "validation": 0.244, "annual_min_2021": 0.239, "annual_max_2019": 0.256},
+  "designA": {"n_train": 101859, "n_test": 109734, "test_prevalence": 0.265, "train_prevalence": 0.270},
+  "designB": {"n_train": 213320, "n_test": 174398}
+ },
+ "shap_designA_xgboost": {
+  "explained_sample": 10000,
+  "local_accuracy_max_abs_error": 6.2e-6,
+  "base_value_logodds": -1.00, "base_probability": 0.269,
+  "mean_abs_shap": {"Age": 0.327, "GenHealth": 0.274, "Male": 0.250, "Hypertension": 0.184, "DiffWalk": 0.184,
+                    "HighChol": 0.147, "COPD": 0.130, "CKD": 0.117, "Smoking": 0.113, "DiabetesDuration": 0.108,
+                    "BMI": 0.091, "PhysHealthDays": 0.090, "Income": 0.076},
+  "domain_mean_abs_attribution": {"demographics_ses": 0.440, "health_status_function": 0.418, "clinical_risk_factors": 0.350,
+                                  "comorbidities": 0.158, "lifestyle": 0.033, "healthcare_access": 0.020},
+  "local_examples": {"high_risk_predicted_probability": 0.78, "low_risk_predicted_probability": 0.02}
+ },
+ "shap_designB_xgboost": {
+  "mean_abs_shap_top6": {"Age": 0.346, "GenHealth": 0.294, "Male": 0.264, "DiffWalk": 0.180, "COPD": 0.134, "CKD": 0.132},
+  "spearman_rho_designA_vs_designB": 0.982, "common_encoded_features": 30
+ },
+ "adjusted_odds_ratios_designA_training": {
+  "age_per_10y": [1.40, 1.38, 1.43], "male": [1.76, 1.71, 1.82], "diabetes_duration_per_10y": [1.12, 1.11, 1.14],
+  "hypertension": [1.63, 1.57, 1.69], "high_cholesterol": [1.39, 1.35, 1.44], "ckd": [1.60, 1.53, 1.67],
+  "copd": [1.58, 1.52, 1.65], "difficulty_walking": [1.42, 1.37, 1.47], "worse_general_health_per_step": [1.37, 1.34, 1.40],
+  "bmi_per_5": [0.92, 0.91, 0.93], "binge_drinking": [0.79, 0.73, 0.86], "hispanic_vs_white": [0.69, 0.65, 0.73],
+  "asian_vs_white": [0.67, 0.58, 0.77],
+  "_format": "[OR, 95% CI lower, 95% CI upper]"
+ },
+ "risk_factor_model_21_predictors": {
+  "auroc_designA": 0.723, "auroc_designB": 0.715, "calibration_slope": 0.95, "calibration_intercept": -0.05,
+  "net_benefit_at_0.20": 0.122, "full_model_net_benefit_at_0.20": 0.129, "treat_all_at_0.20": 0.081,
+  "avoided_referrals_per100_at_0.20": 16, "full_model_avoided_per100_at_0.20": 19
+ },
+ "temporal_stability_auroc": {
+  "designB": {"XGBoost": {"2023": 0.741, "2024": 0.745, "2025": 0.739}, "LR": {"2023": 0.735, "2024": 0.738, "2025": 0.732}},
+  "designA": {"XGBoost": {"2023": 0.747, "2025": 0.744}}
+ },
+ "subgroups_designA_xgboost_auroc": {
+  "women": 0.748, "men": 0.735, "age_18_44": 0.791, "age_45_64": 0.753, "age_65_plus": 0.710,
+  "black": 0.740, "asian": 0.757, "hispanic": 0.744,
+  "lr_comparison": {"hispanic": 0.732, "black": 0.730},
+  "calibration_in_subgroups": {"age_65_plus": {"predicted": 0.330, "observed": 0.316}, "women": {"predicted": 0.238, "observed": 0.228}}
+ },
+ "sensitivity_analyses": {
+  "mi_or_chd_outcome": {"prevalence_designA_test": 0.207, "designA": {"XGBoost": 0.751, "LR": 0.745}, "designB": {"XGBoost": 0.746, "LR": 0.739}},
+  "stroke_outcome": {"prevalence_designA_test": 0.100, "designA": {"XGBoost": 0.720, "LR": 0.713}},
+  "survey_weighted_auroc": {"designA": {"XGBoost": 0.760, "LightGBM": 0.760, "LR": 0.752}, "designB": {"XGBoost": 0.756, "LR": 0.746}}
+ }
+}

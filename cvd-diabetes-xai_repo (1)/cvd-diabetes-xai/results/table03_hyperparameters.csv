@@ -1,0 +1,7 @@
+Model,Search space,Configs sampled,Selected values (Design A),Selected values (Design B),Training time A / B (s)
+Logistic regression,"Inverse regularization C ∈ {0.001, 0.01, 0.1, 1, 10}; ℓ2 penalty; L-BFGS, max 2000 iterations",5,C = 1,C = 10,8 / 12
+Random forest,"300 trees, bootstrap fraction 0.5; max depth ∈ {10, 14, 18, None}; min samples per leaf ∈ {5, 20, 50, 100}; max features ∈ {√p, 0.3, 0.5}",6,"Depth None, min leaf 20, √p features","Depth None, min leaf 20, √p features",122 / 541
+MLP,"Hidden layers ∈ {(64), (64, 32), (128, 64)}; L2 α ∈ {10⁻⁴, 10⁻³, 10⁻²}; learning rate ∈ {0.001, 0.003}; Adam, early stopping, max 200 epochs",6,"(64), α = 10⁻⁴, lr = 0.001","(128, 64), α = 10⁻⁴, lr = 0.003",70 / 161
+XGBoost,Trees 200–800; learning rate 0.01–0.15 (log-uniform); max depth 3–7; min child weight 1–19; subsample 0.6–1.0; column sample 0.5–1.0; λ 0.1–10 (log-uniform); histogram method,15,"389 trees, lr 0.041, depth 4, min child weight 16, subsample 0.85, colsample 0.51, λ 0.15",Same configuration selected,132 / 419
+LightGBM,Trees 200–800; learning rate 0.01–0.15 (log-uniform); leaves 15–126; min child samples 20–199; subsample 0.6–1.0 (bagging every iteration); column sample 0.5–1.0; λ 0.1–10 (log-uniform),15,"661 trees, lr 0.021, 17 leaves, min child 54, subsample 0.82, colsample 0.80, λ 3.32","366 trees, lr 0.052, 32 leaves, min child 40, subsample 0.99, colsample 0.52, λ 7.90",250 / 418
+Common settings,"Stratified 3-fold CV on training years; objective AUROC; random seed 42; threshold from out-of-fold Youden index, Equation (10)",,,,

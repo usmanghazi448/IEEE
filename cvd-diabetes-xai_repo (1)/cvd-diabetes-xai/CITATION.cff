@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this software archive."
+title: "Explainable ML for CVD risk stratification in adults with diabetes (BRFSS 2019–2025, NHANES 2017–2023)"
+type: software
+license: MIT
+repository-code: "https://github.com/[ACCOUNT]/cvd-diabetes-xai"
+authors:
+  - family-names: Azhar
+    given-names: Muhammad
+    affiliation: "Hong Kong Shue Yan University"
+  - family-names: Azeem
+    given-names: Waqar
+    affiliation: "University of Management and Technology, Lahore"
+  - family-names: Ahmad
+    given-names: Muhammad Usman
+    affiliation: "University of Engineering and Technology, Lahore"
+  - family-names: Khan
+    given-names: Khadija
+    affiliation: "Riphah International University, Sahiwal"
+  - family-names: Dewi
+    given-names: Deshinta Arrova
+    affiliation: "INTI International University"
+preferred-citation:
+  type: article
+  title: "Temporally Validated Explainable Machine Learning for Cardiovascular Disease Risk Stratification in Adults with Diabetes: A Seven-Cycle BRFSS Analysis (2019–2025)"
+  journal: "IEEE Access"
+  year: 2026
+  authors:
+    - family-names: Azhar
+      given-names: Muhammad
+    - family-names: Azeem
+      given-names: Waqar
+    - family-names: Ahmad
+      given-names: Muhammad Usman
+    - family-names: Khan
+      given-names: Khadija
+    - family-names: Dewi
+      given-names: Deshinta Arrova
